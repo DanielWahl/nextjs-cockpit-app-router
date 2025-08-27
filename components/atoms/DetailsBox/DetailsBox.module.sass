@@ -1,0 +1,29 @@
+@use "@/styles/abstracts" as *
+
+//----------------------------------
+//            DETAILS BOX          -
+//----------------------------------
+
+.detailsBox
+	//margin-top: 2rem
+	border-top: 1px solid $hrColor
+
+	&__summary
+		display: flex
+		justify-content: space-between
+		padding: .8rem 0 1rem
+
+		&:focus-visible
+			.detailsBox__opener
+				border-bottom: 1px solid $textLight
+
+	&__title
+		text-transform: uppercase
+
+	&__opener
+		text-transform: uppercase
+		border-bottom: 1px solid transparent
+		transition: $transition-default
+
+	&__content
+		padding-bottom: 1.5rem

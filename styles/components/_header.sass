@@ -1,0 +1,10 @@
+@use "../abstracts" as *
+//----------------------------------
+//              HEADER             -
+//----------------------------------
+
+#mainHeader
+	min-height: $navHeight
+
+	@include media-below(tablet)
+		min-height: $navMobileHeight

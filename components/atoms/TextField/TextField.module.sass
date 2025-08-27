@@ -1,0 +1,57 @@
+@use "@/styles/abstracts" as *
+
+//----------------------------------
+//               INPUT             -
+//----------------------------------
+
+label.inputGroup
+	display: flex
+	flex-direction: column
+	width: 100%
+	padding: 1rem 0
+	justify-content: flex-start
+	align-items: flex-start
+	position: relative
+
+	span
+		color: $textDark
+		padding-bottom: 3px
+		font-size: .9rem
+		font-weight: 400
+		display: flex
+		align-items: center
+		gap: 1rem
+
+
+	input, textarea
+		background: transparent
+		border: 1px solid $textDark
+		transition: $transition-default
+		color: $textDark
+		text-align: left
+		font-size: 1rem
+		outline: none
+		-webkit-appearance: none
+		border-radius: $borderRadius
+		padding: 1rem
+		width: 100%
+		resize: vertical
+
+		&:focus, &:active
+			outline: none
+
+	.tooltip
+		position: absolute
+		background: $black
+		color: $white
+		border: 1px solid $lightgrey
+		border-radius: $borderRadius
+		padding: 1rem
+		bottom: calc(100% - 1rem)
+
+		h1, h2, h3, h4, h5, h6, p, span, li, a
+			color: $white
+
+
+
+
