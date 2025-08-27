@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Frontend with CockpitCMS
 
-## Getting Started
 
-First, run the development server:
+## Startup
+Run the project either via npm or Docker.
 
-```bash
+#### NPM DEV
+```
+git clone ...
+
+npm i
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+open in browser: localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+#### NPM PROD
+```
+git clone ...
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+npm i
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+PM2 RUN COMMAND:
+pm2 start npm --name "projectname-dev" --watch -- run startdev 
+pm2 start npm --name "projectname-prod" --watch -- start
 
-## Learn More
+```
+#### Docker
+```
+git clone ...
 
-To learn more about Next.js, take a look at the following resources:
+docker build -t projectname-next . 
+docker run --name projectname-next -dp 3047:3000 projectname-next
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+when rebuild --> delete the old container -->
+docker ps -a
+docker rm CONTAINERID
+docker build ....
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+DOCKER COMPOSE
+docker-compose build --no-cache
+docker-compose up -d 
 
-## Deploy on Vercel
+DOCKER PIPELINE
+cd ~/HOSTDIR; docker-compose build --no-cache; docker-compose up -d
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Config
+### Next.js Frontend
+Set the API-URL & API-TOKEN in `next.config.js` and .env.local for npm-runner.
+
+Set the API-URL in docker-compose.yml for docker-runner.
